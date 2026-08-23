@@ -52,15 +52,15 @@ export const siteConfig = {
 
   url: resolvedSiteUrl,
 
-  homeTitle: "Beylikdüzü Escort İlanları | Miss İstanbul",
+  homeTitle: "Miss İstanbul | Güncel İlan Kataloğu",
 
-  homeHeading: "Beylikdüzü Escort İlanları",
+  homeHeading: "Miss İstanbul Güncel İlan Kataloğu",
 
   description:
-    "Beylikdüzü escort ilanlarını VIP, Premium ve Gold kategorilerinde inceleyin. Güncel profil, bölge ve iletişim detayları Miss İstanbul'da.",
+    "Miss İstanbul üzerindeki güncel ilanları kategori ve bölge seçenekleriyle inceleyin. Profil, yayın ve iletişim detaylarına tek katalogdan ulaşın.",
 
   homeIntro:
-    "Beylikdüzü başta olmak üzere Avcılar, Esenyurt ve çevre bölgelerdeki güncel ilanları kategori ve bölge seçenekleriyle inceleyin.",
+    "Güncel ilanları kategori ve bölge seçenekleriyle keşfedin; ayrıntılı bölge sayfalarından sonuçları daraltın.",
 
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "",
 

@@ -104,7 +104,6 @@ export async function generateMetadata({
   const products =
     await getRegionProducts(region.slug);
 
-  const hasListings = products.length > 0;
   const url = absoluteUrl(
     `/bolge/${region.slug}`,
   );
@@ -147,10 +146,10 @@ export async function generateMetadata({
         : undefined,
     },
     robots: {
-      index: hasListings,
+      index: true,
       follow: true,
       googleBot: {
-        index: hasListings,
+        index: true,
         follow: true,
         "max-image-preview": "large",
         "max-snippet": -1,
@@ -209,6 +208,8 @@ export default async function RegionPage({
         ): item is (typeof seoRegions)[number] =>
           Boolean(item),
       );
+
+  const navigationRegions = [region, ...relatedRegions];
 
   const pageUrl = absoluteUrl(
     `/bolge/${region.slug}`,
@@ -356,10 +357,10 @@ export default async function RegionPage({
         </section>
 
         <nav
-          aria-label="Diğer bölge ilanları"
+          aria-label="İlgili bölge sayfaları"
           className="mt-4 flex gap-2 overflow-x-auto pb-1"
         >
-          {seoRegions.map((item) => (
+          {navigationRegions.map((item) => (
             <Link
               key={item.slug}
               href={`/bolge/${item.slug}`}
