@@ -808,7 +808,43 @@ export default async function HomePage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-2.5 pb-12 pt-4 sm:px-4 sm:pt-6 xl:max-w-[1500px]">
+      <section
+        data-nosnippet
+        aria-label="Telegram kanalı"
+        className="mx-auto max-w-7xl px-2.5 pt-2 sm:px-4 sm:pt-3 xl:max-w-[1500px]"
+      >
+        <a
+          href="https://t.me/beylikduzueskortla"
+          target="_blank"
+          rel="nofollow noopener noreferrer"
+          className="group flex items-center gap-2.5 overflow-hidden rounded-[14px] border border-cyan-300/70 bg-[linear-gradient(90deg,#032a33_0%,#075e73_48%,#0e7490_100%)] px-2.5 py-2 shadow-[0_8px_20px_rgba(8,145,178,0.16)] transition hover:brightness-110 active:scale-[0.995] sm:gap-3 sm:px-3.5 sm:py-2.5"
+        >
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white shadow-[0_0_14px_rgba(103,232,249,0.35)] sm:size-9">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              className="size-4 fill-current sm:size-5"
+            >
+              <path d="M21.6 3.2 2.9 10.4c-1.27.51-1.26 1.22-.23 1.54l4.8 1.5 1.84 5.6c.22.62.12.87.76.87.5 0 .72-.23 1-.5l2.33-2.26 4.84 3.57c.89.49 1.53.24 1.75-.83l3.15-14.85c.32-1.3-.5-1.89-1.54-1.48ZM9.1 13.1l9.38-5.92c.47-.29.9-.13.55.18l-7.76 7-.3 3.67c.44 0 .63-.2.87-.43l2.08-2.02 4.33 3.2 2.44-11.5-11.59 5.82Z" />
+            </svg>
+          </span>
+
+          <div className="min-w-0 flex-1">
+            <p className="text-[10px] font-black uppercase tracking-[0.10em] text-cyan-100 sm:text-[11px]">
+              Telegram kanalımız
+            </p>
+            <p className="mt-0.5 text-[10px] font-semibold leading-[14px] text-white/90 sm:text-xs sm:leading-5">
+              Telegram kanalımızdan güncel ilanları takip edebilirsiniz.
+            </p>
+          </div>
+
+          <span className="shrink-0 rounded-full border border-white/20 bg-white/12 px-2.5 py-1.5 text-[9px] font-black uppercase tracking-[0.07em] text-white transition group-hover:bg-white/20 sm:px-3 sm:text-[10px]">
+            Kanala git
+          </span>
+        </a>
+      </section>
+
+      <main className="mx-auto max-w-7xl px-2.5 pb-12 pt-2.5 sm:px-4 sm:pt-4 xl:max-w-[1500px]">
         {groupedCategories.length > 0 ? (
           <div className="space-y-7 sm:space-y-9">
             {groupedCategories.map((category) => (
@@ -863,7 +899,7 @@ export default async function HomePage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-[3px] sm:gap-1.5 md:grid-cols-3 lg:grid-cols-4 xl:gap-2">
+                <div className="grid grid-cols-2 items-start gap-[3px] sm:gap-1.5 md:grid-cols-3 lg:grid-cols-4 xl:gap-2">
                   {category.items.map((item) => {
                     const neonTheme = getCategoryNeonTheme(category.value);
 
@@ -885,20 +921,20 @@ export default async function HomePage() {
                           href={advertisementHref}
                           target="_blank"
                           rel="nofollow sponsored noopener noreferrer"
-                          className="group block h-full rounded-[20px] p-[2px] transition duration-200 hover:-translate-y-0.5 active:scale-[0.99]"
+                          className="group block self-start rounded-[20px] p-[2px] transition duration-200 hover:-translate-y-0.5 active:scale-[0.99]"
                           style={{
                             background: advertisementTheme.frame,
                             boxShadow: advertisementTheme.glow,
                           }}
                         >
-                          <div className="flex h-full min-h-[168px] flex-col overflow-hidden rounded-[16px] bg-[linear-gradient(135deg,#ffffff_0%,#fff7ff_48%,#effcff_100%)] sm:min-h-[140px] sm:flex-row lg:min-h-[150px]">
+                          <div className="flex h-full min-h-[120px] flex-col overflow-hidden rounded-[16px] bg-[linear-gradient(135deg,#ffffff_0%,#fff7ff_48%,#effcff_100%)] sm:min-h-[140px] sm:flex-row lg:min-h-[150px]">
                             <div
-                              className="relative flex h-[86px] w-full shrink-0 items-center justify-center overflow-hidden sm:h-auto sm:w-[104px] lg:w-[112px]"
+                              className="relative flex h-[55px] w-full shrink-0 items-center justify-center overflow-hidden sm:h-auto sm:w-[104px] lg:w-[112px]"
                               style={{
                                 background: advertisementTheme.icon,
                               }}
                             >
-                              <div className="flex size-13 items-center justify-center rounded-2xl border border-white/60 bg-black/15 text-white shadow-lg backdrop-blur-[2px] transition group-hover:scale-105">
+                              <div className="flex size-12 items-center justify-center rounded-2xl border border-white/60 bg-black/15 text-white shadow-lg backdrop-blur-[2px] transition group-hover:scale-105">
                                 <svg
                                   viewBox="0 0 24 24"
                                   aria-hidden="true"
@@ -989,7 +1025,7 @@ export default async function HomePage() {
                         key={product.id}
                         href={`/urun/${product.slug}`}
                         aria-label={`${product.name} ilanını görüntüle`}
-                        className="group relative block overflow-hidden rounded-[13px] p-px transition duration-200 active:scale-[0.995] sm:rounded-[17px] sm:p-[1.5px] md:hover:-translate-y-0.5"
+                        className="group relative block self-start overflow-hidden rounded-[13px] p-px transition duration-200 active:scale-[0.995] sm:rounded-[17px] sm:p-[1.5px] md:hover:-translate-y-0.5"
                         style={{
                           background: neonTheme.frameBackground,
                           boxShadow: neonTheme.glow,
