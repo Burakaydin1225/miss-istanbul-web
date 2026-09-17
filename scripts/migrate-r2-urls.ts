@@ -3,8 +3,8 @@ import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
 
-const LEGACY_R2_URL = "https://media.beylikduzu24.com";
-const CANONICAL_R2_URL = "https://media.beylikduzu25.com";
+const LEGACY_R2_URL = "https://media.beylikduzu25.com";
+const CANONICAL_R2_URL = "https://media.beylikduzuescortla.com";
 const apply = process.argv.includes("--apply");
 const connectionString = process.env.DIRECT_URL ?? process.env.DATABASE_URL;
 

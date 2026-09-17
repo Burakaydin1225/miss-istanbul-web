@@ -1,6 +1,6 @@
 import { productRegions } from "./product-regions";
 
-const DEFAULT_SITE_URL = "https://www.beylikduzu25.com";
+const DEFAULT_SITE_URL = "https://www.beylikduzuescortla.com";
 
 function normalizeSiteUrl(value: string): string {
   const trimmedValue = value.trim();
@@ -18,10 +18,10 @@ function normalizeSiteUrl(value: string): string {
     const parsedUrl = new URL(withProtocol);
 
     if (
-      parsedUrl.hostname === "beylikduzu24.com" ||
-      parsedUrl.hostname === "www.beylikduzu24.com"
+      parsedUrl.hostname === "beylikduzu25.com" ||
+      parsedUrl.hostname === "www.beylikduzu25.com"
     ) {
-      parsedUrl.hostname = "www.beylikduzu25.com";
+      parsedUrl.hostname = "www.beylikduzuescortla.com";
     }
 
     if (
