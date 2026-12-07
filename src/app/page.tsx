@@ -944,6 +944,7 @@ export default async function HomePage() {
                             </div>
                           </div>
                         </a>
+                      );
                     }
 
                     const product = item.product;
