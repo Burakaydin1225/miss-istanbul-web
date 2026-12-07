@@ -467,7 +467,7 @@ export default async function HomePage() {
      * VIP kapasitesi 50 ve en yüksek ürün sırası
      * 4 ise toplam 50 alan oluşturulur.
      */
-    const highestProductPosition = allCategoryProducts.reduce(
+    const highestProductPosition = visibleCategoryProducts.reduce(
       (maximum, product) => Math.max(maximum, product.sortOrder),
       0,
     );
@@ -912,68 +912,38 @@ export default async function HomePage() {
                           href={advertisementHref}
                           target="_blank"
                           rel="nofollow sponsored noopener noreferrer"
-                          className="group block self-start rounded-[20px] p-[2px] transition duration-200 hover:-translate-y-0.5 active:scale-[0.99]"
-                          style={{
-                            background: advertisementTheme.frame,
-                            boxShadow: advertisementTheme.glow,
-                          }}
+                          aria-label={`${category.label} ${item.sortOrder}. sıraya reklam ver`}
+                          className="group relative block self-start overflow-hidden rounded-[13px] p-px transition duration-200 active:scale-[0.995] sm:rounded-[17px] sm:p-[1.5px] md:hover:-translate-y-0.5"
+                          style={{ background: advertisementTheme.frame, boxShadow: advertisementTheme.glow }}
                         >
-                          <div className="flex h-full min-h-[120px] flex-col overflow-hidden rounded-[16px] bg-[linear-gradient(135deg,#ffffff_0%,#fff7ff_48%,#effcff_100%)] sm:min-h-[140px] sm:flex-row lg:min-h-[150px]">
-                            <div
-                              className="relative flex h-[86px] w-full shrink-0 items-center justify-center overflow-hidden sm:h-auto sm:w-[104px] lg:w-[112px]"
-                              style={{
-                                background: advertisementTheme.icon,
-                              }}
-                            >
-                              <div className="flex size-13 items-center justify-center rounded-2xl border border-white/60 bg-black/15 text-white shadow-lg backdrop-blur-[2px] transition group-hover:scale-105">
-                                <svg
-                                  viewBox="0 0 24 24"
-                                  aria-hidden="true"
-                                  className="size-7 fill-current"
-                                >
-                                  <path d="M12.04 2a9.84 9.84 0 0 0-8.43 14.92L2 22l5.22-1.58A9.96 9.96 0 1 0 12.04 2Zm0 17.9a8.05 8.05 0 0 1-4.1-1.12l-.3-.18-3.1.94.96-3.02-.2-.31a7.84 7.84 0 1 1 6.74 3.69Zm4.31-5.87c-.24-.12-1.4-.69-1.62-.77-.22-.08-.38-.12-.54.12-.16.24-.62.77-.76.93-.14.16-.28.18-.52.06-.24-.12-1-.37-1.9-1.18-.7-.63-1.18-1.4-1.32-1.64-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.51.1.46-.07 1.4-.58 1.6-1.13.2-.55.2-1.02.14-1.12-.06-.1-.22-.16-.46-.28Z" />
-                                </svg>
-                              </div>
-
-                              <span className="absolute left-2 top-2 rounded-full border border-white/40 bg-black/25 px-2 py-1 text-[8px] font-bold uppercase tracking-[0.08em] text-white backdrop-blur">
+                          <div className="overflow-hidden rounded-[12px] bg-white sm:rounded-[15px]">
+                            <div className="relative flex min-h-[25px] items-center justify-between gap-1 border-b border-white/20 bg-[linear-gradient(90deg,#e000c4,#8424de)] px-1.5 py-[3px] sm:min-h-[34px] sm:px-2.5 sm:py-1">
+                              <span className="rounded-full border border-white/35 bg-black/15 px-1.5 py-1 text-[7px] font-black uppercase leading-none text-white sm:text-[8px]">
                                 Sıra {item.sortOrder}
                               </span>
+                              <span className="text-[7px] font-black uppercase tracking-[0.08em] text-white/90 sm:text-[8px]">WhatsApp</span>
                             </div>
-
-                            <div className="flex min-w-0 flex-1 items-center gap-2 px-2.5 py-2.5 sm:px-3 lg:px-4">
-                              <div className="min-w-0 flex-1">
-                                <span
-                                  className="inline-flex rounded-full px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.13em] text-white"
-                                  style={{
-                                    background: advertisementTheme.badge,
-                                    boxShadow: "0 0 14px rgba(217,70,239,0.32)",
-                                  }}
-                                >
-                                  Reklam alanı
+                            <div className="relative aspect-[15/8] overflow-hidden sm:aspect-[4/1] lg:aspect-[3/1]">
+                              <div className="absolute inset-x-0 top-0 flex h-[51%] items-center justify-center bg-[linear-gradient(110deg,#f000c4,#8725e9)]">
+                                <span className="flex size-8 items-center justify-center rounded-xl border border-white/50 bg-white/10 text-white shadow-sm sm:size-9">
+                                  <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 fill-current">
+                                    <path d="M12.04 2a9.84 9.84 0 0 0-8.43 14.92L2 22l5.22-1.58A9.96 9.96 0 1 0 12.04 2Zm0 17.9a8.05 8.05 0 0 1-4.1-1.12l-.3-.18-3.1.94.96-3.02-.2-.31a7.84 7.84 0 1 1 6.74 3.69Zm4.31-5.87c-.24-.12-1.4-.69-1.62-.77-.22-.08-.38-.12-.54.12-.16.24-.62.77-.76.93-.14.16-.28.18-.52.06-.24-.12-1-.37-1.9-1.18-.7-.63-1.18-1.4-1.32-1.64-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.51.1.46-.07 1.4-.58 1.6-1.13.2-.55.2-1.02.14-1.12-.06-.1-.22-.16-.46-.28Z"/>
+                                  </svg>
                                 </span>
-
-                                <h3 className="mt-1 text-[13px] font-black tracking-[-0.01em] text-neutral-950 sm:text-sm lg:text-[15px]">
-                                  Bu alana reklam verebilirsiniz
-                                </h3>
-
-                                <p className="mt-0.5 line-clamp-1 text-[11px] leading-[16px] text-neutral-600 sm:line-clamp-2 sm:text-xs">
-                                  Tanıtım ve reklam bilgisi için WhatsApp
-                                  üzerinden ulaşın.
-                                </p>
                               </div>
-
-                              <span
-                                className="flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-black text-neutral-950 shadow-lg transition group-hover:translate-x-0.5 sm:size-8 sm:text-sm"
-                                style={{
-                                  background: advertisementTheme.arrow,
-                                }}
-                              >
-                                →
-                              </span>
+                              <div className="absolute inset-x-0 bottom-0 flex h-[49%] items-center justify-between gap-1.5 bg-[linear-gradient(110deg,#fff,#f4fbff)] px-2">
+                                <div className="min-w-0 flex-1">
+                                  <span className="inline-block rounded-full bg-[linear-gradient(90deg,#ff00c8,#8b5cf6)] px-1.5 py-0.5 text-[7px] font-black uppercase leading-none text-white sm:text-[8px]">Reklam alanı</span>
+                                  <p className="mt-0.5 line-clamp-2 text-[9px] font-black leading-[1.15] text-neutral-950 sm:text-[10px]">Bu alana reklam verebilirsiniz</p>
+                                </div>
+                                <span className="flex size-6 shrink-0 items-center justify-center rounded-full text-[10px] font-black text-neutral-950 shadow-sm" style={{background: advertisementTheme.arrow}}>→</span>
+                              </div>
+                            </div>
+                            <div className="flex min-h-[24px] items-center justify-center border-t border-purple-300/50 bg-[linear-gradient(90deg,#530565,#be26da,#530565)] px-2 py-[3px] sm:min-h-[31px] sm:py-1">
+                              <span className="text-[10px] font-black uppercase tracking-[0.02em] text-white sm:text-[12px]">REKLAM ALANI</span>
                             </div>
                           </div>
                         </a>
-                      );
                     }
 
                     const product = item.product;
