@@ -1,8 +1,5 @@
 import { CategorySlotForm } from "@/app/panel/kategori-alanlari/CategorySlotForm";
-import {
-  ProductCategory,
-  UserRole,
-} from "@/generated/prisma/client";
+import { ProductCategory, UserRole } from "@/generated/prisma/client";
 import { requireRole } from "@/lib/auth";
 import {
   PRODUCT_CATEGORY,
@@ -19,79 +16,51 @@ function isProductVisible(
   },
   now: Date,
 ): boolean {
-  if (!product.isActive) {
-    return false;
-  }
-
-  if (!product.subscriptionEndsAt) {
-    return true;
-  }
-
   return (
-    product.subscriptionEndsAt.getTime() >
-    now.getTime()
+    product.isActive &&
+    (!product.subscriptionEndsAt || product.subscriptionEndsAt.getTime() > now.getTime())
   );
 }
 
 export default async function CategorySlotsPage() {
-  await requireRole([
-    UserRole.ADMIN,
-  ]);
+  await requireRole([UserRole.ADMIN]);
 
   const now = new Date();
 
-  const [settingRows, products] =
-    await Promise.all([
-      prisma.categoryDisplaySetting.findMany(),
+  const [settingRows, products] = await Promise.all([
+    prisma.categoryDisplaySetting.findMany(),
+    prisma.product.findMany({
+      select: {
+        category: true,
+        sortOrder: true,
+        isActive: true,
+        subscriptionEndsAt: true,
+      },
+    }),
+  ]);
 
-      prisma.product.findMany({
-        select: {
-          category: true,
-          sortOrder: true,
-          isActive: true,
-          subscriptionEndsAt: true,
-        },
-      }),
-    ]);
-
-  const configuredSlotCounts: Record<
-    ProductCategory,
-    number
-  > = {
+  const configuredSlotCounts: Record<ProductCategory, number> = {
     [ProductCategory.VIP]: 0,
     [ProductCategory.PREMIUM]: 0,
     [ProductCategory.GOLD]: 0,
   };
 
   for (const setting of settingRows) {
-    configuredSlotCounts[
-      setting.category
-    ] = setting.slotCount;
+    configuredSlotCounts[setting.category] = setting.slotCount;
   }
 
-  function getCategoryStatistics(
-    category: ProductCategory,
-  ) {
-    const categoryProducts =
-      products.filter(
-        (product) =>
-          product.category === category,
-      );
+  function getCategoryStatistics(category: ProductCategory) {
+    const categoryProducts = products.filter((product) => product.category === category);
+    const visibleProducts = categoryProducts.filter((product) =>
+      isProductVisible(product, now),
+    );
 
-    const highestPosition =
-      categoryProducts.reduce(
-        (maximum, product) =>
-          Math.max(
-            maximum,
-            product.sortOrder,
-          ),
-        0,
-      );
-
-    const visibleProductCount =
-      categoryProducts.filter((product) =>
-        isProductVisible(product, now),
-      ).length;
+    // Only visible products reserve positions. Expired and passive entries
+    // remain in the database, but must not prevent reducing slot capacity.
+    const highestPosition = visibleProducts.reduce(
+      (maximum, product) => Math.max(maximum, product.sortOrder),
+      0,
+    );
 
     const effectiveSlotCount = Math.max(
       configuredSlotCounts[category],
@@ -99,70 +68,41 @@ export default async function CategorySlotsPage() {
     );
 
     return {
-      registeredProductCount:
-        categoryProducts.length,
-      visibleProductCount,
+      registeredProductCount: categoryProducts.length,
+      visibleProductCount: visibleProducts.length,
       highestPosition,
       effectiveSlotCount,
-      advertisementCount: Math.max(
-        effectiveSlotCount -
-          visibleProductCount,
-        0,
-      ),
+      advertisementCount: Math.max(effectiveSlotCount - visibleProducts.length, 0),
     };
   }
 
-  const vipStatistics =
-    getCategoryStatistics(
-      ProductCategory.VIP,
-    );
+  const vipStatistics = getCategoryStatistics(ProductCategory.VIP);
+  const premiumStatistics = getCategoryStatistics(ProductCategory.PREMIUM);
+  const goldStatistics = getCategoryStatistics(ProductCategory.GOLD);
 
-  const premiumStatistics =
-    getCategoryStatistics(
-      ProductCategory.PREMIUM,
-    );
-
-  const goldStatistics =
-    getCategoryStatistics(
-      ProductCategory.GOLD,
-    );
-
-  const initialSlotCounts: Record<
-    ProductCategoryValue,
-    number
-  > = {
-    [PRODUCT_CATEGORY.VIP]:
-      vipStatistics.effectiveSlotCount,
-    [PRODUCT_CATEGORY.PREMIUM]:
-      premiumStatistics.effectiveSlotCount,
-    [PRODUCT_CATEGORY.GOLD]:
-      goldStatistics.effectiveSlotCount,
+  // Display the SAVED setting, not a minimum calculated from historical
+  // expired product positions. This lets Gold correctly show/save 0.
+  const initialSlotCounts: Record<ProductCategoryValue, number> = {
+    [PRODUCT_CATEGORY.VIP]: configuredSlotCounts[ProductCategory.VIP],
+    [PRODUCT_CATEGORY.PREMIUM]: configuredSlotCounts[ProductCategory.PREMIUM],
+    [PRODUCT_CATEGORY.GOLD]: configuredSlotCounts[ProductCategory.GOLD],
   };
 
   const statistics = {
     [PRODUCT_CATEGORY.VIP]: {
-      registeredProductCount:
-        vipStatistics.registeredProductCount,
-      visibleProductCount:
-        vipStatistics.visibleProductCount,
-      highestPosition:
-        vipStatistics.highestPosition,
+      registeredProductCount: vipStatistics.registeredProductCount,
+      visibleProductCount: vipStatistics.visibleProductCount,
+      highestPosition: vipStatistics.highestPosition,
     },
     [PRODUCT_CATEGORY.PREMIUM]: {
-      registeredProductCount:
-        premiumStatistics.registeredProductCount,
-      visibleProductCount:
-        premiumStatistics.visibleProductCount,
-      highestPosition:
-        premiumStatistics.highestPosition,
+      registeredProductCount: premiumStatistics.registeredProductCount,
+      visibleProductCount: premiumStatistics.visibleProductCount,
+      highestPosition: premiumStatistics.highestPosition,
     },
     [PRODUCT_CATEGORY.GOLD]: {
-      registeredProductCount:
-        goldStatistics.registeredProductCount,
-      visibleProductCount:
-        goldStatistics.visibleProductCount,
-      highestPosition:
-        goldStatistics.highestPosition,
+      registeredProductCount: goldStatistics.registeredProductCount,
+      visibleProductCount: goldStatistics.visibleProductCount,
+      highestPosition: goldStatistics.highestPosition,
     },
   };
 
@@ -187,16 +127,12 @@ export default async function CategorySlotsPage() {
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400">
           Katalog görünümü
         </p>
-
         <h1 className="mt-2 text-3xl font-semibold tracking-[-0.04em] text-neutral-950 sm:text-4xl">
           Kategori Alanları
         </h1>
-
         <p className="mt-3 max-w-3xl text-sm leading-6 text-neutral-500">
-          Her kategoride kaç kart alanı
-          gösterileceğini belirleyin. Ürün bulunmayan
-          sıralar ziyaretçilere reklam alanı olarak
-          gösterilir.
+          Her kategoride kaç kart alanı gösterileceğini belirleyin. Ürün bulunmayan
+          sıralar ziyaretçilere reklam alanı olarak gösterilir.
         </p>
       </section>
 
@@ -206,13 +142,11 @@ export default async function CategorySlotsPage() {
           value={totalSlotCount}
           description="Tüm kategoriler"
         />
-
         <SummaryCard
           label="Yayındaki ürün"
           value={totalVisibleProductCount}
           description="Şu anda görünen ürünler"
         />
-
         <SummaryCard
           label="Reklam alanı"
           value={totalAdvertisementCount}
@@ -221,9 +155,7 @@ export default async function CategorySlotsPage() {
       </section>
 
       <CategorySlotForm
-        initialSlotCounts={
-          initialSlotCounts
-        }
+        initialSlotCounts={initialSlotCounts}
         statistics={statistics}
       />
     </div>
@@ -241,17 +173,11 @@ function SummaryCard({
 }) {
   return (
     <div className="rounded-[24px] bg-white p-5 shadow-sm ring-1 ring-black/[0.05]">
-      <p className="text-sm font-medium text-neutral-500">
-        {label}
-      </p>
-
+      <p className="text-sm font-medium text-neutral-500">{label}</p>
       <p className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-neutral-950">
         {value}
       </p>
-
-      <p className="mt-2 text-xs text-neutral-400">
-        {description}
-      </p>
+      <p className="mt-2 text-xs text-neutral-400">{description}</p>
     </div>
   );
 }
