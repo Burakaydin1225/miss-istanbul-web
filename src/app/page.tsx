@@ -830,7 +830,7 @@ export default async function HomePage() {
                     <h2 className="sr-only">
                       {category.value === "VIP" ? "Mega İlanlar" : "VIP İlanlar"}
                     </h2>
-                    <div className="relative mx-auto h-[82px] w-full max-w-[780px] sm:h-[112px] lg:h-[136px]">
+                    <div className="relative h-[52px] w-full sm:h-[64px] lg:h-[76px]">
                       <Image
                         src={
                           category.value === "VIP"
@@ -839,7 +839,7 @@ export default async function HomePage() {
                         }
                         alt=""
                         fill
-                        sizes="(max-width: 780px) 100vw, 780px"
+                        sizes="100vw"
                         priority={category.value === "VIP"}
                         className="object-cover object-center"
                       />
