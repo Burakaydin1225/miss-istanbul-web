@@ -52,12 +52,12 @@ export const siteConfig = {
 
   url: resolvedSiteUrl,
 
-  homeTitle: "Miss İstanbul | Güncel İlan Kataloğu",
+  homeTitle: "Miss Of Escort | Güncel İlan Kataloğu",
 
-  homeHeading: "Miss İstanbul Güncel İlan Kataloğu",
+  homeHeading: "Miss Of Escort Güncel İlan Kataloğu",
 
   description:
-    "Miss İstanbul üzerindeki güncel ilanları kategori ve bölge seçenekleriyle inceleyin. Profil, yayın ve iletişim detaylarına tek katalogdan ulaşın.",
+    "Miss Of Escort üzerindeki güncel ilanları kategori ve bölge seçenekleriyle inceleyin. Profil, yayın ve iletişim detaylarına tek katalogdan ulaşın.",
 
   homeIntro:
     "Güncel ilanları kategori ve bölge seçenekleriyle keşfedin; ayrıntılı bölge sayfalarından sonuçları daraltın.",
