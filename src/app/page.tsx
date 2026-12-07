@@ -808,43 +808,7 @@ export default async function HomePage() {
         </div>
       </header>
 
-      <section
-        data-nosnippet
-        aria-label="Telegram kanalı"
-        className="mx-auto max-w-7xl px-2.5 pt-2 sm:px-4 sm:pt-3 xl:max-w-[1500px]"
-      >
-        <a
-          href="https://t.me/beylikduzueskortla"
-          target="_blank"
-          rel="nofollow noopener noreferrer"
-          className="group flex items-center gap-2.5 overflow-hidden rounded-[14px] border border-cyan-300/70 bg-[linear-gradient(90deg,#032a33_0%,#075e73_48%,#0e7490_100%)] px-2.5 py-2 shadow-[0_8px_20px_rgba(8,145,178,0.16)] transition hover:brightness-110 active:scale-[0.995] sm:gap-3 sm:px-3.5 sm:py-2.5"
-        >
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white shadow-[0_0_14px_rgba(103,232,249,0.35)] sm:size-9">
-            <svg
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              className="size-4 fill-current sm:size-5"
-            >
-              <path d="M21.6 3.2 2.9 10.4c-1.27.51-1.26 1.22-.23 1.54l4.8 1.5 1.84 5.6c.22.62.12.87.76.87.5 0 .72-.23 1-.5l2.33-2.26 4.84 3.57c.89.49 1.53.24 1.75-.83l3.15-14.85c.32-1.3-.5-1.89-1.54-1.48ZM9.1 13.1l9.38-5.92c.47-.29.9-.13.55.18l-7.76 7-.3 3.67c.44 0 .63-.2.87-.43l2.08-2.02 4.33 3.2 2.44-11.5-11.59 5.82Z" />
-            </svg>
-          </span>
-
-          <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-black uppercase tracking-[0.10em] text-cyan-100 sm:text-[11px]">
-              Telegram kanalımız
-            </p>
-            <p className="mt-0.5 text-[10px] font-semibold leading-[14px] text-white/90 sm:text-xs sm:leading-5">
-              Telegram kanalımızdan güncel ilanları takip edebilirsiniz.
-            </p>
-          </div>
-
-          <span className="shrink-0 rounded-full border border-white/20 bg-white/12 px-2.5 py-1.5 text-[9px] font-black uppercase tracking-[0.07em] text-white transition group-hover:bg-white/20 sm:px-3 sm:text-[10px]">
-            Kanala git
-          </span>
-        </a>
-      </section>
-
-      <main className="mx-auto max-w-7xl px-2.5 pb-12 pt-2.5 sm:px-4 sm:pt-4 xl:max-w-[1500px]">
+      <main className="mx-auto max-w-7xl px-2.5 pb-12 pt-4 sm:px-4 sm:pt-6 xl:max-w-[1500px]">
         {groupedCategories.length > 0 ? (
           <div className="space-y-7 sm:space-y-9">
             {groupedCategories.map((category) => (
@@ -853,31 +817,58 @@ export default async function HomePage() {
                 id={category.key}
                 className="scroll-mt-24"
               >
-                <div
-                  className="mb-3 flex items-center gap-3 overflow-hidden rounded-[18px] border px-3 py-2.5 sm:px-5 sm:py-3.5"
-                  style={{
-                    borderColor: getCategoryNeonTheme(category.value).divider,
-                    background: `linear-gradient(90deg, ${
-                      getCategoryNeonTheme(category.value).accent
-                    }22 0%, rgba(255,255,255,0.96) 48%, rgba(255,255,255,0.72) 100%)`,
-                    boxShadow: `0 0 18px ${
-                      getCategoryNeonTheme(category.value).accent
-                    }30`,
-                  }}
-                >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <span
-                      className="h-9 w-1.5 shrink-0 rounded-full sm:h-11"
-                      style={{
-                        background: getCategoryNeonTheme(category.value).accent,
-                        boxShadow: `0 0 14px ${
-                          getCategoryNeonTheme(category.value).accent
-                        }`,
-                      }}
-                    />
-
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
+                {category.value === "VIP" || category.value === "PREMIUM" ? (
+                  <div
+                    className="mb-3 overflow-hidden rounded-[14px] border bg-[#050b19] shadow-[0_6px_22px_rgba(0,0,0,0.16)] sm:rounded-[18px]"
+                    style={{
+                      borderColor:
+                        category.value === "VIP"
+                          ? "rgba(34,211,238,0.55)"
+                          : "rgba(232,121,249,0.55)",
+                    }}
+                  >
+                    <h2 className="sr-only">
+                      {category.value === "VIP" ? "Mega İlanlar" : "VIP İlanlar"}
+                    </h2>
+                    <div className="relative mx-auto h-[82px] w-full max-w-[780px] sm:h-[112px] lg:h-[136px]">
+                      <Image
+                        src={
+                          category.value === "VIP"
+                            ? "/category-banners/mega-ilanlar.webp"
+                            : "/category-banners/vip-ilanlar.webp"
+                        }
+                        alt=""
+                        fill
+                        sizes="(max-width: 780px) 100vw, 780px"
+                        priority={category.value === "VIP"}
+                        className="object-cover object-center"
+                      />
+                    </div>
+                  </div>
+                ) : (
+                  <div
+                    className="mb-3 flex items-center gap-3 overflow-hidden rounded-[18px] border px-3 py-2.5 sm:px-5 sm:py-3.5"
+                    style={{
+                      borderColor: getCategoryNeonTheme(category.value).divider,
+                      background: `linear-gradient(90deg, ${
+                        getCategoryNeonTheme(category.value).accent
+                      }22 0%, rgba(255,255,255,0.96) 48%, rgba(255,255,255,0.72) 100%)`,
+                      boxShadow: `0 0 18px ${
+                        getCategoryNeonTheme(category.value).accent
+                      }30`,
+                    }}
+                  >
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span
+                        className="h-9 w-1.5 shrink-0 rounded-full sm:h-11"
+                        style={{
+                          background: getCategoryNeonTheme(category.value).accent,
+                          boxShadow: `0 0 14px ${
+                            getCategoryNeonTheme(category.value).accent
+                          }`,
+                        }}
+                      />
+                      <div className="min-w-0">
                         <h2
                           className="animate-pulse text-xl font-black tracking-[-0.04em] sm:text-3xl"
                           style={{
@@ -897,7 +888,7 @@ export default async function HomePage() {
                       </div>
                     </div>
                   </div>
-                </div>
+                )}
 
                 <div className="grid grid-cols-2 items-start gap-[3px] sm:gap-1.5 md:grid-cols-3 lg:grid-cols-4 xl:gap-2">
                   {category.items.map((item) => {
@@ -929,12 +920,12 @@ export default async function HomePage() {
                         >
                           <div className="flex h-full min-h-[120px] flex-col overflow-hidden rounded-[16px] bg-[linear-gradient(135deg,#ffffff_0%,#fff7ff_48%,#effcff_100%)] sm:min-h-[140px] sm:flex-row lg:min-h-[150px]">
                             <div
-                              className="relative flex h-[55px] w-full shrink-0 items-center justify-center overflow-hidden sm:h-auto sm:w-[104px] lg:w-[112px]"
+                              className="relative flex h-[86px] w-full shrink-0 items-center justify-center overflow-hidden sm:h-auto sm:w-[104px] lg:w-[112px]"
                               style={{
                                 background: advertisementTheme.icon,
                               }}
                             >
-                              <div className="flex size-12 items-center justify-center rounded-2xl border border-white/60 bg-black/15 text-white shadow-lg backdrop-blur-[2px] transition group-hover:scale-105">
+                              <div className="flex size-13 items-center justify-center rounded-2xl border border-white/60 bg-black/15 text-white shadow-lg backdrop-blur-[2px] transition group-hover:scale-105">
                                 <svg
                                   viewBox="0 0 24 24"
                                   aria-hidden="true"
